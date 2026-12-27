@@ -1,0 +1,11 @@
+{
+  "framework": null,
+  "installCommand": "npm ci --prefix Studio/MotionLab --no-audit --no-fund",
+  "buildCommand": "node build.cjs",
+  "outputDirectory": "dist",
+  "headers": [{"source": "/(.*)", "headers": [
+    {"key": "X-Content-Type-Options", "value": "nosniff"},
+    {"key": "Referrer-Policy", "value": "no-referrer"},
+    {"key": "X-Robots-Tag", "value": "noindex, nofollow"}
+  ]}]
+}

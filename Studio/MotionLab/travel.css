@@ -1,0 +1,20 @@
+@media(prefers-reduced-motion:no-preference){
+ html[data-travel] header{view-transition-name:masthead}
+ [data-traveller]{view-transition-name:furniture;transform-origin:0 0}
+ ::view-transition{pointer-events:none;background:var(--paper)}
+ ::view-transition-group(masthead){z-index:5;animation-duration:420ms}
+ ::view-transition-group(furniture){z-index:3;animation-duration:740ms;animation-timing-function:cubic-bezier(.52,.02,.13,1)}
+ ::view-transition-old(furniture),::view-transition-new(furniture){height:100%;width:100%;object-fit:contain;mix-blend-mode:plus-lighter;animation:handoff 740ms linear both}
+ ::view-transition-old(furniture){animation-direction:reverse}
+ ::view-transition-old(root){animation:leave 330ms cubic-bezier(.4,0,.6,1) both}
+ ::view-transition-new(root){animation:arrive 540ms 90ms cubic-bezier(.2,.75,.2,1) both}
+ html[data-travel=back]::view-transition-new(root){--rise:-18px}
+ html[data-travel=model]::view-transition-old(root){animation:fadeAway 320ms both}
+ html[data-travel=model]::view-transition-new(root){animation:fadeAway 510ms 110ms reverse both}
+ html[data-travel=model] body[data-page=piece] .info{view-transition-name:specification}
+ ::view-transition-new(specification){animation:arrive 450ms 360ms cubic-bezier(.2,.75,.2,1) both}
+}
+@keyframes handoff{0%,26%{opacity:0}74%,100%{opacity:1}}
+@keyframes fadeAway{from{opacity:1}to{opacity:0}}
+@keyframes leave{to{opacity:0;transform:translateY(-10px)}}
+@keyframes arrive{from{opacity:0;transform:translateY(var(--rise,24px))}to{opacity:1;transform:none}}

@@ -1,0 +1,7 @@
+const fs = require('node:fs')
+const path = require('node:path')
+const out = path.join(__dirname, 'dist')
+process.chdir(path.join(__dirname, 'Studio', 'MotionLab'))
+require('./Studio/MotionLab/build.cjs')
+fs.mkdirSync(out, { recursive: true })
+fs.copyFileSync('Showroom.html', path.join(out, 'index.html'))
